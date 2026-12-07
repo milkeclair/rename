@@ -15,18 +15,31 @@
   background: light-dark(#fafbfe, #222f41);
 }
 
+.row .handleCell,
+.row .removeCell {
+  padding: 8px 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
 .row .handleCell {
-  width: 36px;
-  padding: 10px 0 10px 12px;
+  width: var(--control-height);
+}
+
+.handle,
+.remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-height);
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .handle {
-  border: 0;
-  background: transparent;
   color: light-dark(#9ca9bb, #b4c3d9);
   font-size: 22px;
   cursor: grab;
-  padding: 0 3px;
   touch-action: none;
 }
 
@@ -70,11 +83,8 @@
 }
 
 .remove {
-  border: 0;
-  background: transparent;
   color: light-dark(#9aa6b8, #b4c3d9);
   font-size: 19px;
-  padding: 0;
 }
 
 .remove:hover:not(:disabled) {

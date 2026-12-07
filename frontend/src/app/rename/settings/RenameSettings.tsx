@@ -1,5 +1,5 @@
 import styles from './RenameSettings.module.css';
-import controls from '../controls.module.css';
+import { Button } from '../Button';
 import type { Settings } from '../model/types';
 
 type Props = {
@@ -47,15 +47,14 @@ export function RenameSettings({ settings, disabled, onChange, onChooseOutput }:
             placeholder="パスを入力または選択"
             title={settings.outputDir}
           />
-          <button
-            className={controls.secondary}
+          <Button
             disabled={disabled}
             onClick={() => {
               void onChooseOutput();
             }}
           >
             選択
-          </button>
+          </Button>
         </div>
       </div>
     </section>

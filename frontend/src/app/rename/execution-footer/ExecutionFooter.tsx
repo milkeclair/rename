@@ -1,3 +1,4 @@
+import { Button } from '../Button';
 import type { Progress } from '../model/types';
 import type { Feedback } from './feedback';
 import styles from './ExecutionFooter.module.css';
@@ -24,15 +25,15 @@ export function ExecutionFooter({ feedback, progress, canExecute, onExecute }: P
           <span className={feedback.tone ? styles[feedback.tone] : undefined}>{feedback.text}</span>
         )}
       </div>
-      <button
-        className={styles.execute}
+      <Button
+        variant="primary"
         disabled={!canExecute}
         onClick={() => {
           void onExecute();
         }}
       >
         {progress ? '実行中…' : 'リネーム実行'}
-      </button>
+      </Button>
     </footer>
   );
 }
