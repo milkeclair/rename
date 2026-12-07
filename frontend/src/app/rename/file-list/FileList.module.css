@@ -1,18 +1,18 @@
 .workspace {
-  background: white;
-  border: 1px solid #e2e7ee;
+  background: var(--surface);
+  border: 1px solid light-dark(#e2e7ee, #3b4c63);
   border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 255px;
-  box-shadow: 0 3px 12px #253b5810;
+  box-shadow: 0 3px 12px light-dark(#253b5810, #0004);
 }
 
 .workspace:global(.file-drop-target-active) {
-  border-color: #426dde;
-  background: #eaf1ff;
+  border-color: light-dark(#426dde, #8fb4ff);
+  background: light-dark(#eaf1ff, #243e62);
 }
 
 .scroll {
@@ -33,7 +33,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #f8f9fc;
+  background: light-dark(#f8f9fc, #0b1626);
 }
 
 .table th {
@@ -41,9 +41,9 @@
   padding: 11px 12px;
   font-size: 11px;
   font-weight: 500;
-  color: #7a879b;
-  border-top: 1px solid #edf0f5;
-  border-bottom: 1px solid #edf0f5;
+  color: light-dark(#7a879b, #b4c3d9);
+  border-top: 1px solid light-dark(#edf0f5, #34445a);
+  border-bottom: 1px solid light-dark(#edf0f5, #34445a);
 }
 
 .table .orderHeading {
@@ -57,7 +57,7 @@
 
 .table .createdHeading {
   width: 155px;
-  color: #8b96a6;
+  color: light-dark(#8b96a6, #aab9ce);
   font-variant-numeric: tabular-nums;
 }
 

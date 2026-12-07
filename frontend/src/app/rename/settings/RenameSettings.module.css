@@ -8,28 +8,28 @@
 .settings label {
   display: block;
   font-size: 11px;
-  color: #7a879a;
+  color: light-dark(#7a879a, #adbbcf);
   margin-bottom: 7px;
 }
 
 .settings input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #dce3ed;
+  border: 1px solid light-dark(#dce3ed, #657894);
   border-radius: 7px;
-  background: white;
-  color: #34455f;
+  background: var(--control-surface);
+  color: light-dark(#34455f, #e6edf7);
   font-size: 13px;
   min-width: 0;
 }
 
 .settings input:disabled {
-  background: #f0f3f8;
-  color: #8a97a8;
+  background: light-dark(#f0f3f8, #242e3d);
+  color: light-dark(#8a97a8, #a0aec2);
 }
 
 .settings input::placeholder {
-  color: #a4afbf;
+  color: light-dark(#a4afbf, #a7b7cd);
   font-size: 12px;
 }
 
