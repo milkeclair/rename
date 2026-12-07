@@ -1,4 +1,5 @@
 import { DragDropProvider, KeyboardSensor, PointerSensor } from '@dnd-kit/react';
+import type { ReactNode } from 'react';
 import type { DragEndEvent } from '@dnd-kit/react';
 import { PointerActivationConstraints } from '@dnd-kit/dom';
 import { isSortable } from '@dnd-kit/react/sortable';
@@ -28,6 +29,7 @@ type Props = {
   onReorder: (source: string, target: string) => void;
   onRemove: (path: string) => void;
   onClear: () => void;
+  clearOptions?: ReactNode;
 };
 
 export function FileList(props: Props) {
@@ -60,6 +62,7 @@ export function FileList(props: Props) {
         onChooseParent={props.onChooseParent}
         onSort={onSort}
         onClear={onClear}
+        clearOptions={props.clearOptions}
       />
       <div className={styles.scroll}>
         <DragDropProvider sensors={sensors} onDragEnd={handleDragEnd}>

@@ -1,63 +1,13 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
-import { AppSettings } from '../../../../src/app/rename/settings/AppSettings';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { ThemeToggle } from '../../../../src/app/rename/settings/ThemeToggle';
 
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
-const props = {
-  resetSettings: { start: true, outputDir: true },
-  onResetChange: vi.fn(),
-  resetMessage: '',
-  disabled: false,
-};
-
-describe('AppSettings', () => {
-  it('モーダルを開き各項目を独立して変更して閉じる', () => {
-    const onChange = vi.fn();
-    render(
-      <AppSettings
-        resetSettings={{ start: true, outputDir: false }}
-        onResetChange={onChange}
-        resetMessage=""
-        disabled={false}
-      />,
-    );
-    const dialog = document.querySelector('dialog');
-    if (!dialog) throw new Error('設定モーダルがありません');
-    const show = vi.fn(() => dialog.setAttribute('open', ''));
-    const close = vi.fn(() => dialog.removeAttribute('open'));
-    dialog.showModal = show;
-    dialog.close = close;
-    fireEvent.click(screen.getByRole('button', { name: '設定' }));
-    expect(show).toHaveBeenCalledOnce();
-    expect(within(dialog).queryByRole('switch')).toBeNull();
-    fireEvent.click(screen.getByLabelText('開始番号を1に戻す'));
-    expect(onChange).toHaveBeenLastCalledWith({ start: false, outputDir: false });
-    fireEvent.click(screen.getByLabelText('出力先フォルダを空にする'));
-    expect(onChange).toHaveBeenLastCalledWith({ start: true, outputDir: true });
-    fireEvent.click(screen.getByRole('button', { name: '閉じる' }));
-    expect(close).toHaveBeenCalledOnce();
-    expect(dialog.open).toBe(false);
-  });
-
-  it('実行中や読込中も外観を切り替えられる', () => {
-    render(
-      <AppSettings
-        resetSettings={{ start: true, outputDir: true }}
-        onResetChange={vi.fn()}
-        resetMessage=""
-        disabled
-      />,
-    );
-    expect(screen.getByRole('button', { name: '設定' }).hasAttribute('disabled')).toBe(true);
-    const toggle = screen.getByRole('switch', { name: 'ダークモード' });
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe('dark');
-  });
-
+describe('ThemeToggle', () => {
   it('外観を即時に反映し、再マウント後も選択を復元する', () => {
-    const view = render(<AppSettings {...props} />);
+    const view = render(<ThemeToggle />);
     const toggle = screen.getByRole('switch', { name: 'ダークモード' });
 
     expect(toggle.closest('dialog')).toBeNull();
@@ -71,7 +21,7 @@ describe('AppSettings', () => {
     expect(localStorage.getItem('rename.theme')).toBe('dark');
 
     view.unmount();
-    render(<AppSettings {...props} />);
+    render(<ThemeToggle />);
     const restored = screen.getByRole('switch', { name: 'ダークモード' });
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(restored.getAttribute('aria-checked')).toBe('true');
@@ -84,7 +34,7 @@ describe('AppSettings', () => {
 
   it.each(['system', 'invalid'])('旧設定や無効な保存値 %s はライトで表示する', (saved) => {
     localStorage.setItem('rename.theme', saved);
-    render(<AppSettings {...props} />);
+    render(<ThemeToggle />);
 
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(screen.getByRole('switch', { name: 'ダークモード' }).getAttribute('aria-checked')).toBe(
@@ -96,7 +46,7 @@ describe('AppSettings', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
       throw new Error('full');
     });
-    render(<AppSettings {...props} />);
+    render(<ThemeToggle />);
 
     fireEvent.click(screen.getByRole('switch', { name: 'ダークモード' }));
     expect(document.documentElement.dataset.theme).toBe('dark');

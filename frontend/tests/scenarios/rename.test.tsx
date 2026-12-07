@@ -85,7 +85,7 @@ describe('入力から実行と次番号まで', () => {
   );
 });
 
-describe('設定モーダルからクリアまで', () => {
+describe('クリアのオプションからクリアまで', () => {
   it.each([
     { start: true, outputDir: true },
     { start: true, outputDir: false },
@@ -95,14 +95,9 @@ describe('設定モーダルからクリアまで', () => {
     const app = render(<App />);
     fireEvent.change(screen.getByLabelText('開始番号'), { target: { value: '24' } });
     fireEvent.change(screen.getByLabelText('出力先フォルダ'), { target: { value: 'D:/out' } });
-    const dialog = document.querySelector('dialog');
-    if (!dialog) throw new Error('設定モーダルがありません');
-    dialog.showModal = () => dialog.setAttribute('open', '');
-    dialog.close = () => dialog.removeAttribute('open');
-    fireEvent.click(screen.getByRole('button', { name: '設定' }));
+    fireEvent.click(screen.getByRole('button', { name: 'クリアのオプション' }));
     if (!reset.start) fireEvent.click(screen.getByLabelText('開始番号を1に戻す'));
-    if (!reset.outputDir) fireEvent.click(screen.getByLabelText('出力先フォルダを空にする'));
-    fireEvent.click(screen.getByRole('button', { name: '閉じる' }));
+    if (!reset.outputDir) fireEvent.click(screen.getByLabelText('出力先の指定を解除する'));
     fireEvent.click(screen.getByRole('button', { name: 'クリア' }));
     expect(screen.getByLabelText('開始番号').getAttribute('value')).toBe(reset.start ? '1' : '24');
     expect(screen.getByLabelText('出力先フォルダ').getAttribute('value')).toBe(
@@ -112,7 +107,7 @@ describe('設定モーダルからクリアまで', () => {
     app.unmount();
     render(<App />);
     const start = screen.getByLabelText<HTMLInputElement>('開始番号を1に戻す');
-    const outputDir = screen.getByLabelText<HTMLInputElement>('出力先フォルダを空にする');
+    const outputDir = screen.getByLabelText<HTMLInputElement>('出力先の指定を解除する');
     expect(start.checked).toBe(reset.start);
     expect(outputDir.checked).toBe(reset.outputDir);
   });

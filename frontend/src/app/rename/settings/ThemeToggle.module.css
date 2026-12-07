@@ -11,27 +11,6 @@
   font-size: 12px;
 }
 
-.dialog {
-  width: min(460px, calc(100vw - 48px));
-  max-height: calc(100vh - 48px);
-  overflow: auto;
-  padding: 26px;
-  border: 1px solid var(--control-border);
-  border-radius: 12px;
-  color: var(--text);
-  background: var(--surface);
-  box-shadow: 0 20px 60px light-dark(#27344933, #0009);
-}
-
-.dialog::backdrop {
-  background: light-dark(#27344966, #050911b3);
-}
-
-.dialog h2 {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
-
 .themeToggle {
   position: relative;
   display: grid;
@@ -84,34 +63,4 @@
   .themeToggle::before {
     transition: none;
   }
-}
-
-.dialog p {
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.option input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--accent);
-}
-
-.hint {
-  color: light-dark(#65748b, #adbbcf);
-}
-
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
 }

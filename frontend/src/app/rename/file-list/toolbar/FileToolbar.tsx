@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Sort } from '../../model/types';
 import styles from './FileToolbar.module.css';
 import { Button } from '../../Button';
@@ -11,6 +12,7 @@ type Props = {
   onChooseParent: () => Promise<void>;
   onSort: (sort: Sort) => void;
   onClear: () => void;
+  clearOptions?: ReactNode;
 };
 
 export function FileToolbar({
@@ -21,6 +23,7 @@ export function FileToolbar({
   canImport,
   onSort,
   onClear,
+  clearOptions,
   onChooseParent,
 }: Props) {
   function handleSort(value: string) {
@@ -67,9 +70,12 @@ export function FileToolbar({
           {sort.descending ? '↓ 降順' : '↑ 昇順'}
         </Button>
       </div>
-      <Button variant="danger" disabled={!canClear} onClick={onClear}>
-        クリア
-      </Button>
+      <div className={styles.clearActions}>
+        <Button variant="danger" disabled={!canClear} onClick={onClear}>
+          クリア
+        </Button>
+        {clearOptions}
+      </div>
     </div>
   );
 }
