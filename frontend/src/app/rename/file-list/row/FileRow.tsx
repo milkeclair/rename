@@ -1,4 +1,5 @@
 import { useSortable } from '@dnd-kit/react/sortable';
+import { Button } from '../../Button';
 import type { Item, ResultItem } from '../../model/types';
 import { completed } from '../../execution/completed';
 import type { Entry } from '../../model/types';
@@ -59,14 +60,15 @@ export function FileRow({ entry, index, plan, result, disabled, onRemove }: RowP
   return (
     <tr ref={ref} className={styles.row} data-dragging={isDragging}>
       <td className={styles.handleCell}>
-        <button
+        <Button
           className={styles.handle}
+          variant="plain"
           disabled={disabled}
           aria-label={`${entry.name}を並べ替え`}
           ref={handleRef}
         >
           ⠿
-        </button>
+        </Button>
       </td>
       <td className={styles.number}>{String(index + 1).padStart(2, '0')}</td>
       <td>
@@ -88,15 +90,16 @@ export function FileRow({ entry, index, plan, result, disabled, onRemove }: RowP
         {issue && <div className={styles.issue}>{issue}</div>}
         {result && <ResultDetails result={result} />}
       </td>
-      <td>
-        <button
+      <td className={styles.removeCell}>
+        <Button
           className={styles.remove}
+          variant="plain"
           disabled={disabled}
           onClick={() => onRemove(entry.path)}
           aria-label={`${entry.name}を一覧から除外`}
         >
           ×
-        </button>
+        </Button>
       </td>
     </tr>
   );

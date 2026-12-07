@@ -8,6 +8,7 @@
   --page: light-dark(#f6f8fb, #10151e);
   --surface: light-dark(#fff, #121a27);
   --text: light-dark(#273449, #e6edf7);
+  --control-height: 2.25rem;
   --control-surface: light-dark(#fff, #202c3d);
   --control-border: light-dark(#d8e0eb, #657894);
   --control-text: light-dark(#475975, #d5dfef);

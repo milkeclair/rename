@@ -1,6 +1,6 @@
 import type { Sort } from '../../model/types';
 import styles from './FileToolbar.module.css';
-import controls from '../../controls.module.css';
+import { Button } from '../../Button';
 
 type Props = {
   count: number;
@@ -39,15 +39,14 @@ export function FileToolbar({
         {count}
         <small>ファイル</small>
       </span>
-      <button
-        className={`${controls.secondary} ${styles.compact}`}
+      <Button
         disabled={disabled || !canImport}
         onClick={() => {
           void onChooseParent();
         }}
       >
         親フォルダから追加
-      </button>
+      </Button>
       <div className={styles.sort}>
         <label htmlFor="sort">並び順</label>
         <select
@@ -61,17 +60,16 @@ export function FileToolbar({
           <option value="created">作成日時</option>
           <option value="manual">手動順</option>
         </select>
-        <button
-          className={`${controls.secondary} ${styles.compact}`}
+        <Button
           disabled={disabled || sort.field === 'manual'}
           onClick={() => onSort({ ...sort, descending: !sort.descending })}
         >
           {sort.descending ? '↓ 降順' : '↑ 昇順'}
-        </button>
+        </Button>
       </div>
-      <button className={styles.clear} disabled={!canClear} onClick={onClear}>
+      <Button variant="danger" disabled={!canClear} onClick={onClear}>
         クリア
-      </button>
+      </Button>
     </div>
   );
 }

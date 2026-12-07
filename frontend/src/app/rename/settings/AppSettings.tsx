@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { ResetSettings } from './useResetSettings';
-import controls from '../controls.module.css';
+import { Button } from '../Button';
 import styles from './AppSettings.module.css';
 
 type Props = {
@@ -51,9 +51,9 @@ export function AppSettings({ resetSettings, onResetChange, resetMessage, disabl
           {themeMessage}
         </p>
       )}
-      <button
+      <Button
         className={styles.themeToggle}
-        type="button"
+        variant="plain"
         role="switch"
         aria-label="ダークモード"
         aria-checked={darkMode}
@@ -66,14 +66,10 @@ export function AppSettings({ resetSettings, onResetChange, resetMessage, disabl
         <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.moon}>
           <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z" />
         </svg>
-      </button>
-      <button
-        className={controls.secondary}
-        disabled={disabled}
-        onClick={() => dialog.current?.showModal()}
-      >
+      </Button>
+      <Button disabled={disabled} onClick={() => dialog.current?.showModal()}>
         設定
-      </button>
+      </Button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="app-settings-title">
         <h2 id="app-settings-title">クリア時の設定</h2>
         <p>「クリア」でリセットする項目を選んでください。</p>
@@ -101,9 +97,7 @@ export function AppSettings({ resetSettings, onResetChange, resetMessage, disabl
         <p className={styles.hint}>設定は変更すると自動保存されます。</p>
         {resetMessage && <p role="status">{resetMessage}</p>}
         <div className={styles.actions}>
-          <button className={controls.secondary} onClick={() => dialog.current?.close()}>
-            閉じる
-          </button>
+          <Button onClick={() => dialog.current?.close()}>閉じる</Button>
         </div>
       </dialog>
     </div>

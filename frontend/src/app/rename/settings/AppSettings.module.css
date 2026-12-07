@@ -38,7 +38,6 @@
   grid-template-columns: repeat(2, 1fr);
   place-items: center;
   width: 90px;
-  height: 38px;
   flex-shrink: 0;
   padding: 3px;
   border: 1px solid light-dark(#8395af, #657894);

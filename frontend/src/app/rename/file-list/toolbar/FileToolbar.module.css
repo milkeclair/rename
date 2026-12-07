@@ -32,30 +32,12 @@
 
 .sort select {
   border: 1px solid light-dark(#dce2ec, #657894);
-  border-radius: 6px;
+  block-size: var(--control-height);
+  border-radius: 7px;
   background: var(--control-surface);
-  padding: 6px 24px 6px 10px;
+  padding: 0 24px 0 10px;
   color: light-dark(#42516a, #d5dfef);
   font-size: 12px;
-}
-
-.compact {
-  padding: 6px 10px;
-}
-
-.clear {
-  border: 1px solid light-dark(#b91c1c, #a33442);
-  border-radius: 6px;
-  background: light-dark(#b91c1c, #a33442);
-  color: white;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.clear:hover:not(:disabled) {
-  border-color: light-dark(#991b1b, #b53b49);
-  background: light-dark(#991b1b, #b53b49);
 }
 
 @media (max-width: 880px) {
