@@ -37,7 +37,13 @@
   background: var(--control-surface);
   padding: 0 24px 0 10px;
   color: light-dark(#42516a, #d5dfef);
-  font-size: 12px;
+  font-size: var(--control-font-size);
+}
+
+.clearActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 @media (max-width: 880px) {

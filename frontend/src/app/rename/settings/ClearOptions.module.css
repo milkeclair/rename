@@ -1,0 +1,52 @@
+.trigger {
+  anchor-name: --clear-options;
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-height);
+}
+
+button.trigger {
+  padding-inline: 0;
+}
+
+.panel {
+  max-inline-size: min(260px, calc(100vw - 24px));
+  padding: 4px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 24px light-dark(#27344926, #0008);
+}
+
+@supports (top: anchor(bottom)) {
+  .panel {
+    position-anchor: --clear-options;
+    inset: anchor(bottom) anchor(right) auto auto;
+    margin: 6px 0 0;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: var(--control-font-size);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.message {
+  margin: 6px 0;
+  color: var(--danger);
+  font-size: 12px;
+}
