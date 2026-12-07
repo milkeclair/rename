@@ -1,0 +1,118 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.themeMessage {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.dialog {
+  width: min(460px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 20px 60px light-dark(#27344933, #0009);
+}
+
+.dialog::backdrop {
+  background: light-dark(#27344966, #050911b3);
+}
+
+.dialog h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.themeToggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  width: 90px;
+  height: 38px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid light-dark(#8395af, #657894);
+  border-radius: 999px;
+  color: var(--control-text);
+  background: light-dark(#e7edf6, #253349);
+  transition: none;
+}
+
+.themeToggle::before {
+  position: absolute;
+  box-sizing: border-box;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: light-dark(#fff, #a6c4ff);
+  box-shadow: 0 1px 4px light-dark(#27344940, #0006);
+  content: '';
+  transition: transform 0.18s ease;
+}
+
+.themeToggle[aria-checked='true']::before {
+  transform: translateX(100%);
+}
+
+.themeToggle svg {
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.themeToggle[aria-checked='false'] .sun,
+.themeToggle[aria-checked='true'] .moon {
+  color: light-dark(#395a9d, #172b50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeToggle::before {
+    transition: none;
+  }
+}
+
+.dialog p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.option input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.hint {
+  color: light-dark(#65748b, #adbbcf);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

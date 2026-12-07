@@ -1,7 +1,7 @@
 import { executionFeedback } from '../execution-footer/executionFeedback';
 import { FileList } from '../file-list';
 import { RenameSettings } from '../settings';
-import { ResetSettings } from '../settings/ResetSettings';
+import { AppSettings } from '../settings/AppSettings';
 import { ExecutionFooter } from '../execution-footer';
 import { useRename } from './useRename';
 import styles from './Rename.module.css';
@@ -14,10 +14,10 @@ export function Rename() {
 
   return (
     <main className={styles.main}>
-      <ResetSettings
-        settings={rename.reset.settings}
-        onChange={rename.reset.update}
-        message={rename.reset.message}
+      <AppSettings
+        resetSettings={rename.reset.settings}
+        onResetChange={rename.reset.update}
+        resetMessage={rename.reset.message}
         disabled={!canClear}
       />
       <FileList

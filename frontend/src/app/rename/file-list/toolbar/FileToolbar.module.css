@@ -14,7 +14,7 @@
 .count small {
   font-size: 11px;
   font-weight: 400;
-  color: #8791a1;
+  color: light-dark(#8791a1, #adbbcf);
   margin-left: 6px;
 }
 
@@ -27,15 +27,15 @@
 
 .sort label {
   font-size: 11px;
-  color: #8791a1;
+  color: light-dark(#8791a1, #adbbcf);
 }
 
 .sort select {
-  border: 1px solid #dce2ec;
+  border: 1px solid light-dark(#dce2ec, #657894);
   border-radius: 6px;
-  background: white;
+  background: var(--control-surface);
   padding: 6px 24px 6px 10px;
-  color: #42516a;
+  color: light-dark(#42516a, #d5dfef);
   font-size: 12px;
 }
 
@@ -44,9 +44,9 @@
 }
 
 .clear {
-  border: 1px solid #b91c1c;
+  border: 1px solid light-dark(#b91c1c, #a33442);
   border-radius: 6px;
-  background: #b91c1c;
+  background: light-dark(#b91c1c, #a33442);
   color: white;
   padding: 6px 12px;
   font-size: 12px;
@@ -54,8 +54,8 @@
 }
 
 .clear:hover:not(:disabled) {
-  border-color: #991b1b;
-  background: #991b1b;
+  border-color: light-dark(#991b1b, #b53b49);
+  background: light-dark(#991b1b, #b53b49);
 }
 
 @media (max-width: 880px) {

@@ -10,8 +10,8 @@
 .execute {
   border: none;
   border-radius: 9px;
-  color: white;
-  background: #456ccd;
+  color: light-dark(white, #0d1b31);
+  background: var(--accent);
   padding: 13px 22px;
   font-size: 13px;
   font-weight: 600;
@@ -19,12 +19,12 @@
 }
 
 .execute:hover:not(:disabled) {
-  background: #355bb8;
+  background: light-dark(#355bb8, #adc8ff);
 }
 
 .feedback {
   font-size: 12px;
-  color: #8794a6;
+  color: light-dark(#8794a6, #adbbcf);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -34,13 +34,13 @@
 .feedback progress {
   width: 150px;
   height: 5px;
-  accent-color: #456ccd;
+  accent-color: var(--accent);
 }
 
 .error {
-  color: #b34553;
+  color: var(--danger);
 }
 
 .success {
-  color: #31806a;
+  color: var(--success);
 }
