@@ -16,20 +16,20 @@
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@dnd-kit/react": "0.5.3",
-    "@dnd-kit/dom": "0.5.3",
+    "@dnd-kit/react": "0.5.4",
+    "@dnd-kit/dom": "0.5.4",
     "@wailsio/runtime": "3.1.0"
   },
   "devDependencies": {
     "@testing-library/react": "16.3.3",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "jsdom": "31.0.1",
-    "prettier": "3.10.2",
-    "typescript": "7.0.2",
-    "vite": "8.4.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   },
   "engines": {
