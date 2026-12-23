@@ -8,27 +8,35 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
+type Launch struct {
+	Options     application.Options
+	Window      application.WebviewWindowOptions
+	BeforeClose func() bool
+}
+
 type Host struct {
-	Run                 func(application.Options, application.WebviewWindowOptions, func() bool) error
+	Run                 func(Launch) error
 	OpenDirectoryDialog func(application.OpenFileDialogOptions) (string, error)
 	EventsEmit          func(string, renamer.Progress)
-	Fatal               func(...interface{})
+	Fatal               func(...any)
 }
 
 func NativeHost() Host {
 	var native *application.App
+
 	return Host{
-		Run: func(options application.Options, windowOptions application.WebviewWindowOptions, beforeClose func() bool) error {
-			native = application.New(options)
-			window := native.Window.NewWithOptions(windowOptions)
+		Run: func(launch Launch) error {
+			native = application.New(launch.Options)
+			window := native.Window.NewWithOptions(launch.Window)
 			window.RegisterHook(events.Common.WindowClosing, func(event *application.WindowEvent) {
-				if beforeClose() {
+				if launch.BeforeClose() {
 					event.Cancel()
 				}
 			})
 			window.OnWindowEvent(events.Common.WindowFilesDropped, func(event *application.WindowEvent) {
 				native.Event.Emit("rename:files-dropped", event.Context().DroppedFiles())
 			})
+
 			return native.Run()
 		},
 		OpenDirectoryDialog: func(options application.OpenFileDialogOptions) (string, error) {

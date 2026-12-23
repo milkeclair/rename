@@ -12,41 +12,59 @@ import (
 	"github.com/milkeclair/rename/build/resources/script"
 )
 
-func Generate(projectPath, templateDir, outputDir, version string) error {
-	info, err := product.Read(projectPath)
+type Options struct{ ProjectPath, TemplateDir, OutputDir, Version string }
+
+func Generate(options Options) error {
+	info, err := product.Read(options.ProjectPath)
 	if err != nil {
 		return err
 	}
 
-	if version != "" {
-		info.Info.ProductVersion = version
+	if options.Version != "" {
+		info.Info.ProductVersion = options.Version
 	}
-	parts := strings.Split(info.Info.ProductVersion, ".")
-	if len(parts) != 3 {
-		return fmt.Errorf("invalid Windows product version %q", info.Info.ProductVersion)
+
+	if err := validateVersion(info.Info.ProductVersion); err != nil {
+		return err
 	}
+
+	const directoryMode = 0o755
+	const fileMode = 0o644
+
+	appManifest, err := manifest.Load(filepath.Join(options.TemplateDir, "wails.exe.manifest"), info)
+	if err != nil {
+		return err
+	}
+
+	resource, err := script.Render(filepath.Join(options.TemplateDir, "rename.rc"), info)
+	if err != nil {
+		return err
+	}
+
+	if err := os.MkdirAll(options.OutputDir, directoryMode); err != nil {
+		return err
+	}
+
+	if err := os.WriteFile(filepath.Join(options.OutputDir, "rename.manifest"), appManifest, fileMode); err != nil {
+		return err
+	}
+
+	return os.WriteFile(filepath.Join(options.OutputDir, "rename.rc"), resource, fileMode)
+}
+
+func validateVersion(version string) error {
+	const componentCount = 3
+
+	parts := strings.Split(version, ".")
+	if len(parts) != componentCount {
+		return fmt.Errorf("invalid Windows product version %q", version)
+	}
+
 	for _, part := range parts {
 		if _, err := strconv.ParseUint(part, 10, 16); err != nil || len(part) > 1 && part[0] == '0' {
-			return fmt.Errorf("invalid Windows product version %q", info.Info.ProductVersion)
+			return fmt.Errorf("invalid Windows product version %q", version)
 		}
 	}
 
-	appManifest, err := manifest.Load(filepath.Join(templateDir, "wails.exe.manifest"), info.Name, info.Info.ProductVersion)
-	if err != nil {
-		return err
-	}
-
-	rc, err := script.Render(filepath.Join(templateDir, "rename.rc"), info)
-	if err != nil {
-		return err
-	}
-
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(outputDir, "rename.manifest"), appManifest, 0644); err != nil {
-		return err
-	}
-
-	return os.WriteFile(filepath.Join(outputDir, "rename.rc"), rc, 0644)
+	return nil
 }

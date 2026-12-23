@@ -10,8 +10,10 @@ import (
 
 const maxNumber int64 = 999999999999
 
-var numberToken = regexp.MustCompile(`\{番号(?::(0{1,12}))?\}`)
-var reservedName = regexp.MustCompile(`(?i)^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)`)
+var (
+	numberToken  = regexp.MustCompile(`\{番号(?::(0{1,12}))?\}`)
+	reservedName = regexp.MustCompile(`(?i)^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)`)
+)
 
 func ValidateNumberRange(start int64, count int) error {
 	if start < 0 || start > maxNumber {
@@ -51,15 +53,16 @@ func (pattern NamePattern) Format(number int64, extension string) (string, error
 }
 
 func ValidateFilename(name string) error {
+	const maxFilenameUnits = 255
 	var issue error
 
 	switch {
 	case strings.ContainsAny(name, `<>:"/\|?*{}`),
 		strings.TrimRight(name, ". ") != name,
 		reservedName.MatchString(name),
-		len(utf16.Encode([]rune(name))) > 255:
+		len(utf16.Encode([]rune(name))) > maxFilenameUnits:
 		issue = errors.New("Windowsで使用できないファイル名です")
-	case strings.ContainsFunc(name, func(character rune) bool { return character < 32 }):
+	case strings.ContainsFunc(name, func(character rune) bool { return character < ' ' }):
 		issue = errors.New("ファイル名に制御文字は使用できません")
 	}
 

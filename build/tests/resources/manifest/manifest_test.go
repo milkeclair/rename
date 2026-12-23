@@ -6,11 +6,13 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/milkeclair/rename/build/resources/product"
+
 	"github.com/milkeclair/rename/build/resources/manifest"
 )
 
 func TestLoad(t *testing.T) {
-	got, err := manifest.Load("../../../windows/wails.exe.manifest", "test-product", "2.3.4")
+	got, err := manifest.Load("../../../windows/wails.exe.manifest", project("test-product", "2.3.4"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,18 +50,26 @@ func TestLoad(t *testing.T) {
 
 func TestLoadInvalidInput(t *testing.T) {
 	dir := t.TempDir()
+
 	path := filepath.Join(dir, "manifest.xml")
-	if _, err := manifest.Load(path, "rename", "0.1.0"); err == nil {
+	if _, err := manifest.Load(path, project("rename", "0.1.0")); err == nil {
 		t.Fatal("missing file accepted")
 	}
 
 	for _, source := range []string{"{{", "{{.Missing}}", "<assembly>"} {
-		if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
 			t.Fatal(err)
 		}
 
-		if _, err := manifest.Load(path, "rename", "0.1.0"); err == nil {
+		if _, err := manifest.Load(path, project("rename", "0.1.0")); err == nil {
 			t.Fatalf("invalid input accepted: %q", source)
 		}
 	}
+}
+
+func project(name, version string) product.Info {
+	info := product.Info{Name: name}
+	info.Info.ProductVersion = version
+
+	return info
 }

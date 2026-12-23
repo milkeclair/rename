@@ -16,11 +16,11 @@ func NewFileMove(plan Item) FileMove {
 func (file *FileMove) Stage(staging *fileops.StagingArea) error {
 	if file.plan.Source == file.plan.Destination {
 		file.status = StatusUnchanged
+
 		return nil
 	}
 
 	staged, err := staging.Place(file.plan.Source)
-
 	if err == nil {
 		file.currentPath = staged
 	} else {
@@ -37,7 +37,6 @@ func (file *FileMove) Commit() error {
 	}
 
 	outcome, err := fileops.Move(file.currentPath, file.plan.Destination)
-
 	if err == nil {
 		file.currentPath = file.plan.Destination
 		file.status = StatusDone
@@ -59,7 +58,6 @@ func (file *FileMove) Restore() {
 	}
 
 	err := fileops.RenameNoReplace(file.currentPath, file.plan.Source)
-
 	if err == nil {
 		file.currentPath = file.plan.Source
 	} else {

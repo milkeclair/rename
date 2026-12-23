@@ -42,9 +42,10 @@ func TestRenderInvalidTemplate(t *testing.T) {
 	}
 
 	for _, source := range []string{"{{", "{{.Missing}}"} {
-		if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
 			t.Fatal(err)
 		}
+
 		if _, err := script.Render(path, product.Info{}); err == nil {
 			t.Fatalf("invalid template accepted: %q", source)
 		}

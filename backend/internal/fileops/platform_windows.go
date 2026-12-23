@@ -10,9 +10,12 @@ import (
 )
 
 func CreationTime(info os.FileInfo) time.Time {
-	data := info.Sys().(*syscall.Win32FileAttributeData)
+	attributes, ok := info.Sys().(*syscall.Win32FileAttributeData)
+	if !ok {
+		return time.Time{}
+	}
 
-	return time.Unix(0, data.CreationTime.Nanoseconds())
+	return time.Unix(0, attributes.CreationTime.Nanoseconds())
 }
 
 func RenameNoReplace(source, destination string) error {
@@ -56,18 +59,22 @@ func OpenForCopy(path string) (*os.File, error) {
 }
 
 func PreserveTimes(file *os.File, info os.FileInfo) error {
-	data := info.Sys().(*syscall.Win32FileAttributeData)
+	attributes, ok := info.Sys().(*syscall.Win32FileAttributeData)
+	if !ok {
+		return errors.New("ファイル属性を取得できません")
+	}
+
 	created := windows.Filetime{
-		LowDateTime:  data.CreationTime.LowDateTime,
-		HighDateTime: data.CreationTime.HighDateTime,
+		LowDateTime:  attributes.CreationTime.LowDateTime,
+		HighDateTime: attributes.CreationTime.HighDateTime,
 	}
 	accessed := windows.Filetime{
-		LowDateTime:  data.LastAccessTime.LowDateTime,
-		HighDateTime: data.LastAccessTime.HighDateTime,
+		LowDateTime:  attributes.LastAccessTime.LowDateTime,
+		HighDateTime: attributes.LastAccessTime.HighDateTime,
 	}
 	modified := windows.Filetime{
-		LowDateTime:  data.LastWriteTime.LowDateTime,
-		HighDateTime: data.LastWriteTime.HighDateTime,
+		LowDateTime:  attributes.LastWriteTime.LowDateTime,
+		HighDateTime: attributes.LastWriteTime.HighDateTime,
 	}
 
 	return windows.SetFileTime(windows.Handle(file.Fd()), &created, &accessed, &modified)

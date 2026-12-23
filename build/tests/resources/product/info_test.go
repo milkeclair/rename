@@ -25,9 +25,10 @@ func TestReadInvalidInput(t *testing.T) {
 		t.Fatal("missing file accepted")
 	}
 
-	if err := os.WriteFile(path, []byte("{"), 0600); err != nil {
+	if err := os.WriteFile(path, []byte("{"), 0o600); err != nil {
 		t.Fatal(err)
 	}
+
 	if _, err := product.Read(path); err == nil {
 		t.Fatal("invalid JSON accepted")
 	}

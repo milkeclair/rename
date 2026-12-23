@@ -16,13 +16,13 @@ type Info struct {
 }
 
 func Read(path string) (Info, error) {
-	data, err := os.ReadFile(path)
+	contents, err := os.ReadFile(path)
 	if err != nil {
 		return Info{}, err
 	}
 
 	var product Info
-	err = json.Unmarshal(data, &product)
+	err = json.Unmarshal(contents, &product)
 
 	return product, err
 }

@@ -16,6 +16,17 @@
     "engines": [
       "golangci-lint",
       "analyzer"
+    ],
+    "modules": {
+      "groups": [
+        "backend",
+        "backend/internal",
+        "backend/tests",
+        "build/resources"
+      ]
+    },
+    "publicEntries": [
+      "backend/tests/support"
     ]
   }
 }

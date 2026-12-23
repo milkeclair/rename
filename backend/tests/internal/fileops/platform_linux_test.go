@@ -3,14 +3,15 @@ package fileops_test
 import (
 	"errors"
 	"fmt"
-	f "github.com/milkeclair/rename/backend/internal/fileops"
-	s "github.com/milkeclair/rename/backend/tests/support"
-	"golang.org/x/sys/unix"
 	"io"
 	"os"
 	"path/filepath"
 	"testing"
 	"time"
+
+	f "github.com/milkeclair/rename/backend/internal/fileops"
+	s "github.com/milkeclair/rename/backend/tests/support"
+	"golang.org/x/sys/unix"
 )
 
 func TestIsCrossDevice(t *testing.T) {
@@ -23,7 +24,7 @@ func TestIsCrossDevice(t *testing.T) {
 }
 
 func TestCreationTime(t *testing.T) {
-	path := s.Write(t, t.TempDir(), "a", "a")
+	path := s.Write(t, s.File{Directory: t.TempDir(), Name: "a", Content: "a"})
 	info, err := os.Stat(path)
 	if err != nil {
 		t.Fatal(err)
@@ -32,15 +33,16 @@ func TestCreationTime(t *testing.T) {
 		t.Fatal("missing creation time")
 	}
 }
+
 func TestRenameNoReplace(t *testing.T) {
 	dir := t.TempDir()
-	source := s.Write(t, dir, "a", "a")
+	source := s.Write(t, s.File{Directory: dir, Name: "a", Content: "a"})
 	destination := filepath.Join(dir, "b")
 	if err := f.RenameNoReplace(source, destination); err != nil {
 		t.Fatal(err)
 	}
 	s.Missing(t, source)
-	s.Write(t, dir, "a", "new")
+	s.Write(t, s.File{Directory: dir, Name: "a", Content: "new"})
 	if err := f.RenameNoReplace(source, destination); err == nil {
 		t.Fatal("overwrite allowed")
 	}
@@ -54,24 +56,30 @@ func TestRenameNoReplace(t *testing.T) {
 		t.Fatal("invalid destination accepted")
 	}
 }
+
 func TestOpenForCopy(t *testing.T) {
-	source := s.Write(t, t.TempDir(), "a", "a")
+	source := s.Write(t, s.File{Directory: t.TempDir(), Name: "a", Content: "a"})
 	file, err := f.OpenForCopy(source)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer file.Close()
-	data, err := io.ReadAll(file)
-	if err != nil || string(data) != "a" {
-		t.Fatalf("%s %v", data, err)
+	defer func() {
+		if err := file.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
+	contents, err := io.ReadAll(file)
+	if err != nil || string(contents) != "a" {
+		t.Fatalf("%s %v", contents, err)
 	}
 	if _, err := f.OpenForCopy(source + "missing"); err == nil {
 		t.Fatal("missing source accepted")
 	}
 }
+
 func TestPreserveTimes(t *testing.T) {
 	dir := t.TempDir()
-	source := s.Write(t, dir, "a", "a")
+	source := s.Write(t, s.File{Directory: dir, Name: "a", Content: "a"})
 	stamp := time.Unix(1700000000, 0)
 	if err := os.Chtimes(source, stamp, stamp); err != nil {
 		t.Fatal(err)
@@ -84,7 +92,11 @@ func TestPreserveTimes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer file.Close()
+	defer func() {
+		if err := file.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 	if err := f.PreserveTimes(file, before); err != nil {
 		t.Fatal(err)
 	}

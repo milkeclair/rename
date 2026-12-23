@@ -1,17 +1,18 @@
 package fileops_test
 
 import (
-	f "github.com/milkeclair/rename/backend/internal/fileops"
-	s "github.com/milkeclair/rename/backend/tests/support"
 	"os"
 	"path/filepath"
 	"testing"
+
+	f "github.com/milkeclair/rename/backend/internal/fileops"
+	s "github.com/milkeclair/rename/backend/tests/support"
 )
 
-func TestChildDirectoriesDoesNotFollowLinks(t *testing.T) {
+func TestDirectoryLinks(t *testing.T) {
 	parent, outside := t.TempDir(), t.TempDir()
 	child := filepath.Join(parent, "child")
-	if err := os.Mkdir(child, 0700); err != nil {
+	if err := os.Mkdir(child, 0o700); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Symlink(outside, filepath.Join(parent, "linked")); err != nil {
@@ -24,7 +25,7 @@ func TestChildDirectoriesDoesNotFollowLinks(t *testing.T) {
 	if _, err := f.ChildDirectories(filepath.Join(parent, "linked")); err == nil {
 		t.Fatal("linked parent accepted")
 	}
-	path := s.Write(t, child, "real.jpg", "file")
+	path := s.Write(t, s.File{Directory: child, Name: "real.jpg", Content: "file"})
 	if err := os.Symlink(path, filepath.Join(child, "linked.jpg")); err != nil {
 		t.Fatal(err)
 	}
