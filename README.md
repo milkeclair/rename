@@ -17,13 +17,3 @@ Windows向けの連番リネームアプリ。
 
 Go、Wails、React、TypeScriptで実装しています。
 ビルド方法は [ビルドガイド](build/README.md) を参照してください。
-
-### 静的検査
-
-[ビルドガイド](build/README.md) に沿って接続コードとフロントエンドを生成した後、リポジトリルートで次を実行します。
-
-    npm ci
-    npm run check
-
-[forme](https://github.com/milkeclair/forme) で Go と TypeScript を検査します。
-片方だけを検査する場合は `npm run check -- go` または `npm run check -- typescript` を使います。
