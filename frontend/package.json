@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run tests/app",
     "test:scenarios": "vitest run tests/scenarios",
-    "format": "prettier --write src tests *.ts *.json index.html",
-    "format:check": "prettier --check src tests *.ts *.json index.html",
+    "format": "biome format --write . && prettier --write *.json index.html",
+    "format:check": "biome format . && prettier --check *.json index.html",
     "typecheck": "tsc && tsc -p tsconfig.node.json"
   },
   "dependencies": {
