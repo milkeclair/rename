@@ -1,6 +1,7 @@
 package fileops_test
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -59,21 +60,7 @@ func TestPrepareCopy(t *testing.T) {
 
 	setTimestamp(t, source)
 
-	input, err := os.Open(source)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	output, err := os.Create(filepath.Join(dir, "b"))
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	defer func() {
-		if err := output.Close(); err != nil {
-			t.Error(err)
-		}
-	}()
+	input, output := copyFiles(t, source)
 
 	if err := f.PrepareCopy(input, output); err != nil {
 		t.Fatal(err)
@@ -95,25 +82,9 @@ func TestCopyVerified(t *testing.T) {
 		dir := t.TempDir()
 		source := s.Write(t, s.File{Directory: dir, Name: "a", Content: "abc"})
 
-		input, err := os.Open(source)
-		if err != nil {
-			t.Fatal(err)
-		}
+		input, output := copyFiles(t, source)
 
-		output, err := os.Create(filepath.Join(dir, "b"))
-		if err != nil {
-			t.Fatal(err)
-		}
-
-		err = f.CopyVerified(f.Copy{Input: input, Output: output, Size: size})
-		if err := input.Close(); err != nil {
-			t.Fatal(err)
-		}
-
-		if err := output.Close(); err != nil {
-			t.Fatal(err)
-		}
-
+		err := f.CopyVerified(f.Copy{Input: input, Output: output, Size: size})
 		if (err == nil) != (size == 3) {
 			t.Fatalf("size=%d err=%v", size, err)
 		}
@@ -169,4 +140,32 @@ func setTimestamp(t *testing.T, path string) {
 	if err := os.Chtimes(path, stamp, stamp); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func copyFiles(t *testing.T, source string) (*os.File, *os.File) {
+	t.Helper()
+
+	input, err := os.Open(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Cleanup(func() {
+		if err := input.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
+			t.Error(err)
+		}
+	})
+
+	output, err := os.Create(filepath.Join(filepath.Dir(source), "b"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Cleanup(func() {
+		if err := output.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+
+	return input, output
 }
