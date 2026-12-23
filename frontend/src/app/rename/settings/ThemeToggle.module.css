@@ -1,66 +1,66 @@
 .trigger {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
 }
 
 .themeMessage {
-  margin: 0;
-  color: var(--danger);
-  font-size: 12px;
+	margin: 0;
+	color: var(--danger);
+	font-size: 12px;
 }
 
 .themeToggle {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  place-items: center;
-  width: 90px;
-  flex-shrink: 0;
-  padding: 3px;
-  border: 1px solid light-dark(#8395af, #657894);
-  border-radius: 999px;
-  color: var(--control-text);
-  background: light-dark(#e7edf6, #253349);
-  transition: none;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	place-items: center;
+	width: 90px;
+	flex-shrink: 0;
+	padding: 3px;
+	border: 1px solid light-dark(#8395af, #657894);
+	border-radius: 999px;
+	color: var(--control-text);
+	background: light-dark(#e7edf6, #253349);
+	transition: none;
 }
 
 .themeToggle::before {
-  position: absolute;
-  box-sizing: border-box;
-  inset: 3px auto 3px 3px;
-  width: calc(50% - 3px);
-  border: 1px solid transparent;
-  border-radius: inherit;
-  background: light-dark(#fff, #a6c4ff);
-  box-shadow: 0 1px 4px light-dark(#27344940, #0006);
-  content: '';
-  transition: transform 0.18s ease;
+	position: absolute;
+	box-sizing: border-box;
+	inset: 3px auto 3px 3px;
+	width: calc(50% - 3px);
+	border: 1px solid transparent;
+	border-radius: inherit;
+	background: light-dark(#fff, #a6c4ff);
+	box-shadow: 0 1px 4px light-dark(#27344940, #0006);
+	content: "";
+	transition: transform 0.18s ease;
 }
 
-.themeToggle[aria-checked='true']::before {
-  transform: translateX(100%);
+.themeToggle[aria-checked="true"]::before {
+	transform: translateX(100%);
 }
 
 .themeToggle svg {
-  z-index: 1;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+	z-index: 1;
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-.themeToggle[aria-checked='false'] .sun,
-.themeToggle[aria-checked='true'] .moon {
-  color: light-dark(#395a9d, #172b50);
+.themeToggle[aria-checked="false"] .sun,
+.themeToggle[aria-checked="true"] .moon {
+	color: light-dark(#395a9d, #172b50);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .themeToggle::before {
-    transition: none;
-  }
+	.themeToggle::before {
+		transition: none;
+	}
 }

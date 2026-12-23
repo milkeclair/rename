@@ -1,45 +1,74 @@
-import { useRef } from 'react';
-import type { Dispatch } from 'react';
-import { renameBackend } from '../backend/client';
-import type { Action } from '../workflow/types';
-import type { Interaction } from '../workflow/useInteraction';
+import type { Dispatch } from "react";
+import { useRef } from "react";
+import { chooseParent } from "../backend/chooseParent";
+import { inspectChildren } from "../backend/inspectChildren";
 
-export function useDirectoryImport(dispatch: Dispatch<Action>, interaction: Interaction) {
-  const choosing = useRef(false);
+import type { Action } from "../workflow/types";
+import type { Interaction } from "../workflow/useInteraction";
 
-  return async () => {
-    if (interaction.locked.current || choosing.current) {
-      return;
-    }
+export function useDirectoryImport(
+	dispatch: Dispatch<Action>,
+	interaction: Interaction,
+) {
+	const choosing = useRef(false);
 
-    choosing.current = true;
-    const signal = interaction.lifetime.current?.signal;
-    dispatch({ type: 'import-started', revision: interaction.invalidate() });
+	return async () => {
+		if (interaction.locked.current || choosing.current) {
+			return;
+		}
 
-    try {
-      const parent = await renameBackend.chooseParent();
-      if (signal?.aborted) {
-        return;
-      }
-      if (!parent) {
-        dispatch({ type: 'import-cancelled', revision: interaction.invalidate() });
-        return;
-      }
+		choosing.current = true;
+		const signal = interaction.lifetime.current?.signal;
+		dispatch({ type: "import-started", revision: interaction.invalidate() });
 
-      const entries = await renameBackend.inspectChildren(parent);
-      if (!signal?.aborted) {
-        dispatch({ type: 'directories-imported', entries, revision: interaction.invalidate() });
-      }
-    } catch (error) {
-      if (!signal?.aborted) {
-        dispatch({
-          type: 'import-failed',
-          message: error instanceof Error ? error.message : String(error),
-          revision: interaction.invalidate(),
-        });
-      }
-    } finally {
-      choosing.current = false;
-    }
-  };
+		try {
+			await importChildren(signal, {
+				dispatch,
+				invalidate: interaction.invalidate,
+			});
+		} catch (error) {
+			if (!signal?.aborted) {
+				dispatch({
+					type: "import-failed",
+					message: error instanceof Error ? error.message : String(error),
+					revision: interaction.invalidate(),
+				});
+			}
+		} finally {
+			choosing.current = false;
+		}
+	};
+}
+
+async function importChildren(
+	signal: AbortSignal | undefined,
+	{
+		dispatch,
+		invalidate,
+	}: { dispatch: Dispatch<Action>; invalidate: Interaction["invalidate"] },
+) {
+	const parent = await chooseParent();
+
+	if (signal?.aborted) {
+		return;
+	}
+
+	if (!parent) {
+		dispatch({
+			type: "import-cancelled",
+			revision: invalidate(),
+		});
+
+		return;
+	}
+
+	const entries = await inspectChildren(parent);
+
+	if (!signal?.aborted) {
+		dispatch({
+			type: "directories-imported",
+			entries,
+			revision: invalidate(),
+		});
+	}
 }

@@ -1,48 +1,55 @@
-import { useEffect } from 'react';
-import type { Dispatch } from 'react';
-import { renameBackend, subscribeToProgress } from '../backend/client';
-import type { Action, RenameState } from '../workflow/types';
-import type { Interaction } from '../workflow/useInteraction';
-import { canExecute } from './canExecute';
-import { requestFor } from './request';
+import type { Dispatch } from "react";
+import { useEffect } from "react";
+import { execute } from "../backend/execute";
+import { subscribeToProgress } from "../backend/subscribeToProgress";
+
+import type { Action, RenameState } from "../workflow/types";
+import type { Interaction } from "../workflow/useInteraction";
+import { canExecute } from "./canExecute";
+import { requestFor } from "./request";
 
 export function useExecution(
-  state: RenameState,
-  dispatch: Dispatch<Action>,
-  interaction: Interaction,
+	workflow: RenameState,
+	{
+		dispatch,
+		interaction,
+	}: { dispatch: Dispatch<Action>; interaction: Interaction },
 ) {
-  useEffect(
-    () => subscribeToProgress((progress) => dispatch({ type: 'progress', progress })),
-    [dispatch],
-  );
+	useEffect(
+		() =>
+			subscribeToProgress((progress) =>
+				dispatch({ type: "progress", progress }),
+			),
+		[dispatch],
+	);
 
-  return async () => {
-    const current = state.revision === interaction.revision.current;
+	return async () => {
+		const current = workflow.activity.revision === interaction.revision.current;
 
-    if (!canExecute(state) || !current || interaction.locked.current) {
-      return;
-    }
+		if (!canExecute(workflow) || !current || interaction.locked.current) {
+			return;
+		}
 
-    interaction.locked.current = true;
-    const signal = interaction.lifetime.current?.signal;
-    const request = requestFor(state.input);
-    dispatch({ type: 'started', request });
+		interaction.locked.current = true;
+		const signal = interaction.lifetime.current?.signal;
+		const request = requestFor(workflow.input);
+		dispatch({ type: "started", request });
 
-    try {
-      const result = await renameBackend.execute(request);
+		try {
+			const result = await execute(request);
 
-      if (!signal?.aborted) {
-        dispatch({ type: 'finished', request, result });
-      }
-    } catch (error) {
-      if (!signal?.aborted) {
-        interaction.locked.current = false;
-        dispatch({
-          type: 'execution-failed',
-          message: error instanceof Error ? error.message : String(error),
-          revision: interaction.invalidate(),
-        });
-      }
-    }
-  };
+			if (!signal?.aborted) {
+				dispatch({ type: "finished", request, result });
+			}
+		} catch (error) {
+			if (!signal?.aborted) {
+				interaction.locked.current = false;
+				dispatch({
+					type: "execution-failed",
+					message: error instanceof Error ? error.message : String(error),
+					revision: interaction.invalidate(),
+				});
+			}
+		}
+	};
 }

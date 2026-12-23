@@ -1,1 +1,1 @@
-export type Feedback = { text: string; tone?: 'error' | 'success' };
+export type Feedback = { text: string; tone?: "error" | "success" };

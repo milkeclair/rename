@@ -1,59 +1,59 @@
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 :root {
-  font-family: 'Segoe UI', 'Yu Gothic UI', Meiryo, sans-serif;
-  color-scheme: light;
-  --page: light-dark(#f6f8fb, #10151e);
-  --surface: light-dark(#fff, #121a27);
-  --text: light-dark(#273449, #e6edf7);
-  --control-height: 2.25rem;
-  --control-font-size: 12px;
-  --control-surface: light-dark(#fff, #202c3d);
-  --control-border: light-dark(#d8e0eb, #657894);
-  --control-text: light-dark(#475975, #d5dfef);
-  --control-hover: light-dark(#eff4fc, #2c3d55);
-  --accent: light-dark(#456ccd, #8fb4ff);
-  --danger: light-dark(#b34553, #fda7b0);
-  --success: light-dark(#31806a, #87dfbb);
+	font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+	color-scheme: light;
+	--page: light-dark(#f6f8fb, #10151e);
+	--surface: light-dark(#fff, #121a27);
+	--text: light-dark(#273449, #e6edf7);
+	--control-height: 2.25rem;
+	--control-font-size: 12px;
+	--control-surface: light-dark(#fff, #202c3d);
+	--control-border: light-dark(#d8e0eb, #657894);
+	--control-text: light-dark(#475975, #d5dfef);
+	--control-hover: light-dark(#eff4fc, #2c3d55);
+	--accent: light-dark(#456ccd, #8fb4ff);
+	--danger: light-dark(#b34553, #fda7b0);
+	--success: light-dark(#31806a, #87dfbb);
 
-  color: var(--text);
-  background: var(--page);
-  font-synthesis: none;
-  font-weight: 400;
+	color: var(--text);
+	background: var(--page);
+	font-synthesis: none;
+	font-weight: 400;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
+:root[data-theme="dark"] {
+	color-scheme: dark;
 }
 
 body {
-  margin: 0;
-  min-width: 760px;
+	margin: 0;
+	min-width: 760px;
 }
 
 button,
 input,
 select {
-  font: inherit;
+	font: inherit;
 }
 
 button {
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		border-color 0.15s;
 }
 
 button:disabled {
-  cursor: default;
-  opacity: 0.42;
+	cursor: default;
+	opacity: 0.42;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid light-dark(#acc6ff, #a6c4ff);
-  outline-offset: 2px;
+	outline: 3px solid light-dark(#acc6ff, #a6c4ff);
+	outline-offset: 2px;
 }
