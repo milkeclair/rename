@@ -1,13 +1,12 @@
-import { initialInput } from '../model/input';
-import type { RenameState } from './types';
+import { initialInput } from "../model/initialInput";
+import type { RenameState } from "./types";
 
 export function initialState(): RenameState {
-  return {
-    input: initialInput(),
-    preview: { items: [], issue: '' },
-    execution: { status: 'editing' },
-    imports: 0,
-    message: '',
-    revision: 0,
-  };
+	return {
+		input: initialInput(),
+		preview: { items: [], issue: "" },
+		execution: { status: "editing" },
+		activity: { imports: 0, revision: 0 },
+		message: "",
+	};
 }

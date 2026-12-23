@@ -1,1 +1,0 @@
-export { RenameSettings } from './RenameSettings';

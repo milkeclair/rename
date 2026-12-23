@@ -10,7 +10,17 @@
     ],
     "testEntries": [
       "frontend/tests/setup.ts"
-    ]
+    ],
+    "modules": {
+      "groups": [
+        "frontend/src",
+        "frontend/src/app/rename",
+        "frontend/src/app/rename/file-list",
+        "frontend/tests",
+        "frontend/bindings/github.com/milkeclair/rename/backend",
+        "frontend/bindings/github.com/milkeclair/rename/backend/internal"
+      ]
+    }
   },
   "go": {
     "engines": [
