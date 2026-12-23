@@ -8,6 +8,7 @@ func Preview(request Request) Plan {
 	}
 
 	output, err := fileops.OutputDirectory(request.OutputDir)
+
 	plan := Plan{}
 	if err != nil {
 		plan.Issue = err.Error()
@@ -18,9 +19,11 @@ func Preview(request Request) Plan {
 		source, err := fileops.SourcePath(path)
 		inputs = append(inputs, SourceInfo{Path: source, Err: err})
 	}
-	plan.Items = PlanItems(request, inputs, output)
+
+	plan.Items = request.PlanItems(inputs, output)
 
 	destinations := map[string]fileops.Destination{}
+
 	for _, item := range plan.Items {
 		if item.Issue == "" && item.Destination != "" {
 			destinations[fileops.Key(item.Destination)] = fileops.ReadDestination(item.Destination)

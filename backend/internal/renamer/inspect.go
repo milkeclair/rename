@@ -42,5 +42,6 @@ func InspectChildren(path string) ([]Entry, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	return Inspect(directories)
 }

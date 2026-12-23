@@ -44,6 +44,7 @@ func ChildDirectories(path string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("親フォルダを読み取れません: %s: %w", path, err)
 	}
+
 	if !info.IsDir() {
 		return nil, fmt.Errorf("親フォルダを指定してください: %s", path)
 	}
@@ -54,11 +55,13 @@ func ChildDirectories(path string) ([]string, error) {
 	}
 
 	directories := []string{}
+
 	for _, child := range children {
 		if child.IsDir() && child.Type()&os.ModeSymlink == 0 {
 			directories = append(directories, filepath.Join(path, child.Name()))
 		}
 	}
+
 	return directories, nil
 }
 
@@ -72,6 +75,7 @@ func InspectFile(path string) (File, error) {
 	if err != nil {
 		return File{}, fmt.Errorf("読み取れません: %s: %w", path, err)
 	}
+
 	if !info.Mode().IsRegular() {
 		return File{}, fmt.Errorf("通常のファイルではありません: %s", path)
 	}

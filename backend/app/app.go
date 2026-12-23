@@ -51,9 +51,12 @@ func (a *App) Execute(request renamer.Request) (renamer.Result, error) {
 	if !a.mu.TryLock() {
 		return renamer.Result{}, fmt.Errorf("リネームを実行中です")
 	}
+
 	defer a.mu.Unlock()
 
-	return renamer.Execute(request, func(progress renamer.Progress) {
-		a.host.EventsEmit("rename:progress", progress)
-	}), nil
+	return request.Execute(a.emitProgress), nil
+}
+
+func (a *App) emitProgress(progress renamer.Progress) {
+	a.host.EventsEmit("rename:progress", progress)
 }

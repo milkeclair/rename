@@ -1,8 +1,9 @@
 package renamer_test
 
 import (
-	r "github.com/milkeclair/rename/backend/internal/renamer"
 	"testing"
+
+	r "github.com/milkeclair/rename/backend/internal/renamer"
 )
 
 func TestStatusCompleted(t *testing.T) {

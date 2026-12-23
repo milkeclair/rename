@@ -11,12 +11,7 @@ const (
 )
 
 func (status Status) Completed() bool {
-	switch status {
-	case StatusDone, StatusUnchanged:
-		return true
-	default:
-		return false
-	}
+	return status == StatusDone || status == StatusUnchanged
 }
 
 type ResultItem struct {

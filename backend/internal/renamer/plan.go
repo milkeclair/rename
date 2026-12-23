@@ -31,7 +31,7 @@ type SourceInfo struct {
 	Err  error
 }
 
-func PlanItems(request Request, inputs []SourceInfo, output string) []Item {
+func (request Request) PlanItems(inputs []SourceInfo, output string) []Item {
 	pattern, patternErr := ParsePattern(request.Pattern)
 	items := make([]Item, 0, len(inputs))
 	sources := map[string]bool{}
@@ -42,6 +42,7 @@ func PlanItems(request Request, inputs []SourceInfo, output string) []Item {
 		if input.Err != nil {
 			item.Issue = input.Err.Error()
 		}
+
 		if sources[fileops.Key(input.Path)] {
 			item.Issue = "同じファイルが複数回指定されています"
 		}
@@ -50,6 +51,7 @@ func PlanItems(request Request, inputs []SourceInfo, output string) []Item {
 			item.Issue = patternErr.Error()
 		} else {
 			name, err := pattern.Format(request.Start+int64(index), filepath.Ext(input.Path))
+
 			item.Name = name
 			if err != nil {
 				item.Issue = err.Error()
@@ -88,12 +90,13 @@ func ValidateDestinations(plan Plan, states map[string]fileops.Destination) Plan
 			item.Issue = "変更後の名前が重複しています"
 			result.Items[previous].Issue = item.Issue
 		}
+
 		destinations[key] = index
 
-		state := states[key]
-		if state.Err != nil {
-			item.Issue = "出力先を確認できません: " + state.Err.Error()
-		} else if state.Exists && !sources[key] {
+		destination := states[key]
+		if destination.Err != nil {
+			item.Issue = "出力先を確認できません: " + destination.Err.Error()
+		} else if destination.Exists && !sources[key] {
 			item.Issue = "出力先に対象外のファイルまたはフォルダが存在します"
 		}
 	}

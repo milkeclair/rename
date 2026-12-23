@@ -32,29 +32,22 @@ func CopyAndRemove(source, destination string) (MoveOutcome, error) {
 	if err != nil {
 		return MoveOutcome{}, err
 	}
-	defer input.Close()
+
+	defer func() { _ = input.Close() }()
 
 	output, err := os.CreateTemp(filepath.Dir(destination), ".rename-writing-")
 	if err != nil {
 		return MoveOutcome{}, err
 	}
 
-	temporary := output.Name()
-	defer os.Remove(temporary)
-	defer output.Close()
+	defer func() { _ = os.Remove(output.Name()) }()
+	defer func() { _ = output.Close() }()
 
-	if err := PrepareCopy(input, output); err != nil {
+	if err := prepareAndClose(input, output); err != nil {
 		return MoveOutcome{}, err
 	}
 
-	if err := output.Close(); err != nil {
-		return MoveOutcome{}, err
-	}
-	if err := input.Close(); err != nil {
-		return MoveOutcome{}, err
-	}
-
-	if err := RenameNoReplace(temporary, destination); err != nil {
+	if err := RenameNoReplace(output.Name(), destination); err != nil {
 		return MoveOutcome{}, err
 	}
 
@@ -72,9 +65,10 @@ func PrepareCopy(input, output *os.File) error {
 		return err
 	}
 
-	if err := CopyVerified(input, output, before.Size()); err != nil {
+	if err := CopyVerified(Copy{Input: input, Output: output, Size: before.Size()}); err != nil {
 		return err
 	}
+
 	if err := VerifySource(input.Name(), before); err != nil {
 		return err
 	}
@@ -84,8 +78,15 @@ func PrepareCopy(input, output *os.File) error {
 
 var errVerification = errors.New("内容の検証に失敗したため元ファイルを保持しました")
 
-func CopyVerified(input, output *os.File, size int64) error {
+type Copy struct {
+	Input, Output *os.File
+	Size          int64
+}
+
+func CopyVerified(files Copy) error {
+	input, output, size := files.Input, files.Output, files.Size
 	originalHash := sha256.New()
+
 	written, err := io.Copy(io.MultiWriter(output, originalHash), input)
 	if err != nil {
 		return err
@@ -94,6 +95,7 @@ func CopyVerified(input, output *os.File, size int64) error {
 	if err := output.Sync(); err != nil {
 		return err
 	}
+
 	if _, err := output.Seek(0, io.SeekStart); err != nil {
 		return err
 	}
@@ -123,6 +125,22 @@ func VerifySource(source string, before os.FileInfo) error {
 
 	if !sameFile || !unchanged {
 		return errVerification
+	}
+
+	return nil
+}
+
+func prepareAndClose(input, output *os.File) error {
+	if err := PrepareCopy(input, output); err != nil {
+		return err
+	}
+
+	if err := output.Close(); err != nil {
+		return err
+	}
+
+	if err := input.Close(); err != nil {
+		return err
 	}
 
 	return nil

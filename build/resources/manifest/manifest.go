@@ -5,24 +5,20 @@ import (
 	"encoding/xml"
 	"os"
 	"text/template"
+
+	"github.com/milkeclair/rename/build/resources/product"
 )
 
-func Load(path, name, version string) ([]byte, error) {
-	data, err := os.ReadFile(path)
+func Load(path string, project product.Info) ([]byte, error) {
+	contents, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
 
-	source, err := template.New("manifest").Parse(string(data))
+	source, err := template.New("manifest").Parse(string(contents))
 	if err != nil {
 		return nil, err
 	}
-
-	project := struct {
-		Name string
-		Info struct{ ProductVersion string }
-	}{Name: name}
-	project.Info.ProductVersion = version
 
 	var output bytes.Buffer
 	if err := source.Execute(&output, project); err != nil {

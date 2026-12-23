@@ -16,6 +16,7 @@ func Render(path string, info product.Info) ([]byte, error) {
 			return strings.ReplaceAll(value, ".", ",") + ",0"
 		},
 	}
+
 	source, err := template.New("resource").Funcs(functions).ParseFiles(path)
 	if err != nil {
 		return nil, err

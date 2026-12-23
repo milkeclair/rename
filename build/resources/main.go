@@ -10,7 +10,8 @@ import (
 func main() {
 	version := flag.String("version", "", "Windows product version (X.Y.Z)")
 	flag.Parse()
-	if err := generation.Generate("wails.json", "build/windows", "build/generated", *version); err != nil {
+
+	if err := generation.Generate(generation.Options{ProjectPath: "wails.json", TemplateDir: "build/windows", OutputDir: "build/generated", Version: *version}); err != nil {
 		log.Fatal(err)
 	}
 }

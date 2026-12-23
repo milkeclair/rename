@@ -13,7 +13,7 @@ type Batch struct {
 	report  func(Progress)
 }
 
-func Execute(request Request, report func(Progress)) Result {
+func (request Request) Execute(report func(Progress)) Result {
 	operation := NewBatch(Preview(request), report)
 
 	if operation.issue == "" && len(operation.files) > 0 {
@@ -60,6 +60,7 @@ func (operation *Batch) StageAll() bool {
 
 		if err := file.Stage(&operation.staging); err != nil {
 			operation.issue = "変更を開始できませんでした"
+
 			return false
 		}
 	}
@@ -73,6 +74,7 @@ func (operation *Batch) MoveAll() {
 
 		if err := file.Commit(); err != nil {
 			operation.issue = "途中で停止しました。各ファイルの結果を確認してください"
+
 			return
 		}
 
