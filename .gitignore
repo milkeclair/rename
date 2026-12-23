@@ -1,6 +1,6 @@
 /build/bin/
 /build/generated/
-/frontend/node_modules/
+node_modules/
 /frontend/dist/
 /frontend/bindings/
 /frontend/coverage/

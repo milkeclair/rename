@@ -1,0 +1,21 @@
+{
+  "typescript": {
+    "engines": [
+      "biome",
+      "compiler"
+    ],
+    "project": "frontend/tsconfig.json",
+    "entries": [
+      "frontend/src/app/main.tsx"
+    ],
+    "testEntries": [
+      "frontend/tests/setup.ts"
+    ]
+  },
+  "go": {
+    "engines": [
+      "golangci-lint",
+      "analyzer"
+    ]
+  }
+}

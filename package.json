@@ -1,0 +1,12 @@
+{
+  "name": "rename",
+  "private": true,
+  "scripts": {
+    "check": "forme check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@milkeclair/forme": "^0.4.1",
+    "typescript": "^7.1.2"
+  }
+}
