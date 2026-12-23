@@ -1,0 +1,6 @@
+{
+	"extends": ["@milkeclair/forme/biome"],
+	"files": {
+		"includes": ["frontend/src/**", "frontend/tests/**", "frontend/*.ts"]
+	}
+}
